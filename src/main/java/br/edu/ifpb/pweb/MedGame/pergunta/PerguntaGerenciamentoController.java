@@ -16,35 +16,27 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/perguntas")
 @CrossOrigin(origins = "http://localhost:4200")
 public class PerguntaGerenciamentoController {
+    private final PerguntaGerenciamentoService perguntaService;
 
-    private final PerguntaGerenciamentoService gerenciamentoService;
-
-    public PerguntaGerenciamentoController(PerguntaGerenciamentoService gerenciamentoService) {
-        this.gerenciamentoService = gerenciamentoService;
+    public PerguntaGerenciamentoController(PerguntaGerenciamentoService perguntaService){
+        this.perguntaService = perguntaService;
     }
 
-    // POST /perguntas - Cadastra uma nova pergunta
     @PostMapping("")
-    public ResponseEntity<Pergunta> cadastrar(@RequestBody Pergunta novaPergunta) {
-        Pergunta salva = this.gerenciamentoService.save(novaPergunta);
-
+    public ResponseEntity<Pergunta> criar(@RequestBody Pergunta novaPergunta){
+        Pergunta perguntaSalva = this.perguntaService.save(novaPergunta);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(salva.getId())
-                .toUri();
+           .path("/{id}").buildAndExpand(perguntaSalva.getId()).toUri();
 
-        return ResponseEntity.created(location).body(salva);
+        return ResponseEntity.created(location).body(perguntaSalva);
     }
 
-    // DELETE /perguntas/{id} - Remove uma pergunta por ID
     @DeleteMapping("/{id:\\d+}")
-    public ResponseEntity<Pergunta> remover(@PathVariable Long id) {
-        Pergunta removida = this.gerenciamentoService.remove(id);
-
-        if (removida != null) {
-            return ResponseEntity.ok(removida);
-        }
-
-        return ResponseEntity.notFound().build();
+    public ResponseEntity<Pergunta> remover(@PathVariable Long id){
+        Pergunta perguntaRemovida = this.perguntaService.remove(id);
+        return perguntaRemovida !=null
+        ? ResponseEntity.noContent().build()
+        : ResponseEntity.notFound().build();
     }
+
 }

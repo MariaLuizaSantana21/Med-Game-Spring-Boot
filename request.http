@@ -1,0 +1,18 @@
+### POST
+POST http://localhost:8080/perguntas
+Content-Type: application/json
+
+{
+    "pergunta": "Quantos dentes tem um ser humano adulto?",
+    "alternativas": [
+        "32",
+        "30",
+        "28",
+        "36"
+    ],
+    "resposta": 0,
+    "explicacao": "Um ser humano adulto possui 32 dentes."
+}
+
+### DELETE
+DELETE http://localhost:8080/perguntas/1
